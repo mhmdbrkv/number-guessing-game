@@ -30,10 +30,14 @@ function askQuestion(query) {
 
 // Welcome message and instructions
 console.log(
-  `\nWelcome to the Number Guessing Game!\nI'm thinking of a number between 1 and 100.\nYou have a limited number of chances to guess the correct number.\n\nPlease select the difficulty level:\n1. Easy (10 chances)\n2. Medium (5 chances)\n3. Hard (3 chances)`
+  `\nWelcome to the Number Guessing Game!\nI'm thinking of a number between 1 and 100.\nYou have a limited number of chances to guess the correct number.`
 );
 
 async function main() {
+  console.log(
+    `\nPlease select the difficulty level:\n1. Easy (10 chances)\n2. Medium (5 chances)\n3. Hard (3 chances)`
+  );
+
   userChoice = await askQuestion("Enter your choice: ");
 
   if (+userChoice < 1 || +userChoice > 3) {
@@ -83,6 +87,16 @@ async function main() {
     }
 
     chances--;
+  }
+
+  const playAgain = await askQuestion(
+    "\nDo you want to play again? If yes, type 'yes'/'y'. Otherwise type anything to exit: "
+  );
+
+  if (["yes", "y"].includes(playAgain.toLowerCase())) {
+    return main();
+  } else {
+    console.log("\nThanks for playing!");
   }
 
   rl.close();
