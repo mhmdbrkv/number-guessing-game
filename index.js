@@ -9,7 +9,8 @@ const rl = readline.createInterface({
 let level = "",
   chances = 0,
   userChoice = 0,
-  userGuess = 0;
+  userGuess = 0,
+  startTime = new Date().getTime();
 
 const difficultyLevel = new Map([
   [1, ["Easy", 10]],
@@ -26,6 +27,18 @@ const checkGuess = (guess, number) => +guess === +number;
 // Function to get user input from the command line
 function askQuestion(query) {
   return new Promise((resolve) => rl.question(query, resolve));
+}
+
+// Fuction to calculate the time taken to complete the game
+function calculateTime(startTime) {
+  let endTime = new Date().getTime();
+  let totalSeconds = (endTime - startTime) / 1000;
+  console.log(`\nTotal time taken: ${totalSeconds.toFixed()} seconds`);
+}
+
+// Function to clear the console screen
+function clearScreen() {
+  process.stdout.write("\x1B[2J\x1B[0f");
 }
 
 // Welcome message and instructions
@@ -74,6 +87,8 @@ async function main() {
           totalChances - chances + 1
         } attempts.`
       );
+
+      calculateTime(startTime);
       break;
     } else {
       if (chances > 1) {
@@ -83,6 +98,7 @@ async function main() {
         );
       } else {
         console.log(`\nGame over. The correct number was ${randomNumber}.`);
+        calculateTime(startTime);
       }
     }
 
@@ -94,6 +110,7 @@ async function main() {
   );
 
   if (["yes", "y"].includes(playAgain.toLowerCase())) {
+    clearScreen();
     return main();
   } else {
     console.log("\nThanks for playing!");
