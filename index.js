@@ -109,11 +109,11 @@ async function main() {
 
         console.log(`\nGame over. The correct number was ${randomNumber}.`);
         console.log(
-          `\n~ The high score (lowest attempts) for ${level} difficulty level is ${await getScore(
+          `\nThe high score (lowest attempts) for ${level} difficulty level is ${await getScore(
             level
           )} attempts.`
         );
-        console.log(`\nTotal time taken: ${totalTime} seconds`);
+        console.log(`\n~ Total time taken: ${totalTime} seconds`);
       }
     }
 
