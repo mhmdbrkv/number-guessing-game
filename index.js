@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-import readline from "readline";
+const readline = require("node:readline");
+const { saveScore, getScore } = require("./scores");
 
 const rl = readline.createInterface({
   input: process.stdin,
@@ -88,6 +89,7 @@ async function main() {
         } attempts.`
       );
 
+      await saveScore(level, totalChances - chances + 1);
       calculateTime(startTime);
       break;
     } else {
@@ -98,6 +100,12 @@ async function main() {
         );
       } else {
         console.log(`\nGame over. The correct number was ${randomNumber}.`);
+
+        console.log(
+          `\nThe high score (lowest attempts) for ${level} difficulty level is ${
+            (await getScore(level)) || 0
+          } attempts.`
+        );
         calculateTime(startTime);
       }
     }
