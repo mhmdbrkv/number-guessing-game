@@ -34,7 +34,7 @@ function askQuestion(query) {
 function calculateTime(startTime) {
   let endTime = new Date().getTime();
   let totalSeconds = (endTime - startTime) / 1000;
-  console.log(`\nTotal time taken: ${totalSeconds.toFixed()} seconds`);
+  return totalSeconds.toFixed();
 }
 
 // Function to clear the console screen
@@ -90,7 +90,9 @@ async function main() {
       );
 
       await saveScore(level, totalChances - chances + 1);
-      calculateTime(startTime);
+      let totalTime = calculateTime(startTime);
+      console.log(`\nTotal time taken: ${totalTime} seconds`);
+
       break;
     } else {
       if (chances > 1) {
@@ -102,11 +104,12 @@ async function main() {
         console.log(`\nGame over. The correct number was ${randomNumber}.`);
 
         console.log(
-          `\nThe high score (lowest attempts) for ${level} difficulty level is ${
-            (await getScore(level)) || 0
-          } attempts.`
+          `\nThe high score (lowest attempts) for ${level} difficulty level is ${await getScore(
+            level
+          )} attempts.`
         );
-        calculateTime(startTime);
+        let totalTime = calculateTime(startTime);
+        console.log(`\nTotal time taken: ${totalTime} seconds`);
       }
     }
 
