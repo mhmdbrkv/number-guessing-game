@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 const readline = require("node:readline");
 const { saveScore, getScore } = require("./score");
+const { hint } = require("./hint");
 
 const rl = readline.createInterface({
   input: process.stdin,
@@ -83,15 +84,15 @@ async function main() {
     let result = checkGuess(+userGuess, randomNumber);
 
     if (result) {
+      await saveScore(level, totalChances - chances + 1);
+      let totalTime = calculateTime(startTime);
+
       console.log(
         `\nCongratulations! You guessed the correct number: [${randomNumber}] in ${
           totalChances - chances + 1
         } attempts.`
       );
-
-      await saveScore(level, totalChances - chances + 1);
-      let totalTime = calculateTime(startTime);
-      console.log(`\nTotal time taken: ${totalTime} seconds`);
+      console.log(`\n~ Total time taken: ${totalTime} seconds`);
 
       break;
     } else {
@@ -100,15 +101,18 @@ async function main() {
         console.log(
           `\nIncorrect! The number is ${compareStatus} than ${userGuess}.`
         );
-      } else {
-        console.log(`\nGame over. The correct number was ${randomNumber}.`);
 
+        // Hint logic
+        hint(randomNumber, level, chances);
+      } else {
+        let totalTime = calculateTime(startTime);
+
+        console.log(`\nGame over. The correct number was ${randomNumber}.`);
         console.log(
-          `\nThe high score (lowest attempts) for ${level} difficulty level is ${await getScore(
+          `\n~ The high score (lowest attempts) for ${level} difficulty level is ${await getScore(
             level
           )} attempts.`
         );
-        let totalTime = calculateTime(startTime);
         console.log(`\nTotal time taken: ${totalTime} seconds`);
       }
     }
@@ -117,10 +121,11 @@ async function main() {
   }
 
   const playAgain = await askQuestion(
-    "\nDo you want to play again? If yes, type 'yes'/'y'. Otherwise type anything to exit: "
+    "\n~ Do you want to play again? If yes, type 'yes'/'y'. Otherwise type anything to exit: "
   );
 
   if (["yes", "y"].includes(playAgain.toLowerCase())) {
+    startTime = new Date().getTime();
     clearScreen();
     return main();
   } else {
