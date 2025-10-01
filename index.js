@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 const readline = require("node:readline");
-const { saveScore, getScore } = require("./scores");
+const { saveScore, getScore } = require("./score");
 
 const rl = readline.createInterface({
   input: process.stdin,
